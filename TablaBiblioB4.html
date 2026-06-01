@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagenes/logo2.png" type="image/x-icon">
+<title>Administración Biblioteca</title>
+
+<!-- Boostrap -->
+<link 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+rel="stylesheet"
+>
+
+<link rel="stylesheet" href="tabla.css">
+
+</head>
+
+<body>
+
+<!-- Barra superior -->
+<header class="top-bar">
+
+    <div class="top-bar-content">
+
+        <img 
+            src="imagenes/logo2.png"
+            alt="Logo"
+            class="top-logo"
+        >
+
+        <h2>
+            SISTEMA DE BIBLIOTECA DIGITAL INSTITUCIONAL
+        </h2>
+
+    </div>
+
+    <button id="theme-button" class="theme-switch btn btn-outline-light">
+        ☀️/🌙
+    </button>
+
+</header>
+
+<!-- Contenedor principal -->
+<div class="page-container container-fluid">
+
+    <!-- Encabezado -->
+    <div class="header-section">
+
+        <a href="Biblioteca.A3.html" class="btn-volver btn btn-primary">
+            Volver
+        </a>
+
+        <div class="title-container">
+
+            <h1>
+                Administración de Biblioteca
+            </h1>
+
+            <p>
+                Gestión y control de libros institucionales
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Boton -->
+    <div class="buttons-container">
+
+        <button class="btn btn-success" onclick="agregarFila()">
+            Agregar libro
+        </button>
+
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-container shadow">
+
+        <table class="table table-bordered align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Nombre del libro</th>
+                    <th>Autor</th>
+                    <th>Género</th>
+                    <th>Cantidad</th>
+                    <th>Estado</th>
+                    <th>Estante</th>
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tabla-libros">
+
+                <!-- Fila 1 -->
+
+                <tr>
+
+                    <td contenteditable="true">
+                        Don Quijote
+                    </td>
+
+                    <td contenteditable="true">
+                        Miguel de Cervantes
+                    </td>
+
+                    <td contenteditable="true">
+                        Novela
+                    </td>
+
+                    <td contenteditable="true">
+                        3
+                    </td>
+
+                    <td contenteditable="true">
+                        Disponible
+                    </td>
+
+                    <td contenteditable="true">
+                        A1
+                    </td>
+
+                    <td class="acciones">
+
+                        <button class="btn btn-warning btn-sm editar-btn">
+                            ✏️
+                        </button>
+
+                        <button class="btn btn-danger btn-sm eliminar-btn">
+                            🗑️
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <!-- Fila 2 -->
+
+                <tr>
+
+                    <td contenteditable="true">
+                        1984
+                    </td>
+
+                    <td contenteditable="true">
+                        George Orwell
+                    </td>
+
+                    <td contenteditable="true">
+                        Ciencia ficción
+                    </td>
+
+                    <td contenteditable="true">
+                        4
+                    </td>
+
+                    <td contenteditable="true">
+                        Disponible
+                    </td>
+
+                    <td contenteditable="true">
+                        B2
+                    </td>
+
+                    <td class="acciones">
+
+                        <button class="btn btn-warning btn-sm editar-btn">
+                            ✏️
+                        </button>
+
+                        <button class="btn btn-danger btn-sm eliminar-btn">
+                            🗑️
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <!-- Fila 3 -->
+
+                <tr>
+
+                    <td contenteditable="true">
+                        El Principito
+                    </td>
+
+                    <td contenteditable="true">
+                        Antoine de Saint-Exupéry
+                    </td>
+
+                    <td contenteditable="true">
+                        Fábula
+                    </td>
+
+                    <td contenteditable="true">
+                        5
+                    </td>
+
+                    <td contenteditable="true">
+                        Disponible
+                    </td>
+
+                    <td contenteditable="true">
+                        C1
+                    </td>
+
+                    <td class="acciones">
+
+                        <button class="btn btn-warning btn-sm editar-btn">
+                            ✏️
+                        </button>
+
+                        <button class="btn btn-danger btn-sm eliminar-btn">
+                            🗑️
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+const body = document.body;
+
+/* cargar modo guardado */
+if(localStorage.getItem("modo") === "oscuro"){
+    body.classList.add("dark-mode");
+}
+
+/* cambiar modo */
+document.getElementById("theme-button").addEventListener("click", () => {
+
+    body.classList.toggle("dark-mode");
+
+    if(body.classList.contains("dark-mode")){
+        localStorage.setItem("modo", "oscuro");
+    }
+    else{
+        localStorage.setItem("modo", "claro");
+    }
+
+});
+
+/* Agregar una fila */
+
+function agregarFila(){
+
+    const tabla = document.getElementById("tabla-libros");
+
+    const fila = document.createElement("tr");
+
+    fila.innerHTML = `
+
+        <td contenteditable="true">Nuevo Libro</td>
+
+        <td contenteditable="true">Autor</td>
+
+        <td contenteditable="true">Género</td>
+
+        <td contenteditable="true">1</td>
+
+        <td contenteditable="true">Disponible</td>
+
+        <td contenteditable="true">A1</td>
+
+        <td class="acciones">
+
+            <button class="btn btn-warning btn-sm editar-btn">
+                ✏️
+            </button>
+
+            <button class="btn btn-danger btn-sm eliminar-btn">
+                🗑️
+            </button>
+
+        </td>
+
+    `;
+
+    tabla.appendChild(fila);
+
+    agregarEventosEliminar();
+}
+
+/* Eliminar una fila */
+
+function agregarEventosEliminar(){
+
+    const botonesEliminar = document.querySelectorAll(".eliminar-btn");
+
+    botonesEliminar.forEach(boton => {
+
+        boton.onclick = function(){
+
+            this.closest("tr").remove();
+
+        };
+
+    });
+
+}
+
+/* ACTIVAR BOTONES */
+
+agregarEventosEliminar();
+
+</script>
+
+</body>
+</html>
